@@ -1,24 +1,21 @@
-﻿using HelloLib;
+﻿using System;
+using HelloLib; // Memanggil namespace dari library sebelah
 
 namespace HelloWorld
 {
-    internal class Program
+    class Program
     {
         static void Main(string[] args)
         {
-
-            Console.Write("Enter your name: ");
-            string? name = Console.ReadLine();
-
+            // 1. Buat objek dari class HelloPrinter yang ada di HelloLib
             HelloPrinter printer = new HelloPrinter();
 
-            if (string.IsNullOrEmpty(name))
-            {
-                Console.WriteLine("Please write something bro...");
-            }
-
-            printer.SayHello(name);
-
+            // 2. Panggil method SayHello dan masukkan pesan yang kamu mau
+            printer.SayHello("Dunia C#!"); 
+            
+            // Opsional: Biar terminal tidak langsung tertutup
+            Console.WriteLine("\nTekan tombol apa saja untuk keluar...");
+            Console.ReadKey();
         }
     }
 }
